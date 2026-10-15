@@ -589,7 +589,7 @@ class OverlayWindow(QWidget):
         start_dir = self.last_directory if self.last_directory else QDir.homePath()
         file_path, selected_filter = QFileDialog.getSaveFileName(
             self, 
-            "Зберегти знімок екрану", 
+            "Сохранить снимок экрана", 
             f"{start_dir}/FastShot_{QDateTime.currentDateTime().toString('yyyyMMdd_hhmmss')}.png",
             "PNG Image (*.png);;JPEG Image (*.jpg);;BMP Image (*.bmp)"
         )
@@ -608,7 +608,7 @@ class OverlayWindow(QWidget):
                 self.last_directory = QFileInfo(file_path).absolutePath()
                 self.close()
             else:
-                QMessageBox.critical(self, "Помилка", "Не вдалось зберегти файл.")
+                QMessageBox.critical(self, "Ошибка", "Не удалось сохранить файл.")
 
     def print_screenshot(self):
         if not self.selected_rect.isValid() or self.selected_rect.isEmpty():

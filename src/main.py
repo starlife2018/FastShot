@@ -69,9 +69,9 @@ def is_autorun_enabled() -> bool:
 class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Про програму FastShot")
+        self.setWindowTitle("О программе FastShot")
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowType.WindowContextHelpButtonHint)
-        self.setFixedSize(320, 440)
+        self.setFixedSize(320, 240)
         self.init_ui()
 
     def init_ui(self):
@@ -120,10 +120,10 @@ class AboutDialog(QDialog):
 
         # Description
         desc_label = QLabel(
-            "Програма для швидкого створення скріншотів.\n"
-            "Версія 1.0.0\n\n"
-            "Автор: Костенко Олександр.\n\n"
-            "Використовуйте клавішу PrintScreen для запуску.",
+            "Программа для быстрого создания скриншотов.\n"
+            "Версия 1.0.0\n\n"
+            "Автор: Костенко Александр.\n\n"
+            "Используйте клавишу PrintScreen для запуска.",
             self
         )
         desc_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -133,7 +133,7 @@ class AboutDialog(QDialog):
         # Button Layout
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
-        ok_btn = QPushButton("Закрити", self)
+        ok_btn = QPushButton("Закрыть", self)
         ok_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         ok_btn.clicked.connect(self.accept)
         btn_layout.addWidget(ok_btn)
@@ -166,7 +166,7 @@ class FastShotApp(QObject):
         # Load app logo from base64 for tray
         tray_pix = icons.get_pixmap_from_base64(24)
         self.tray_icon.setIcon(QIcon(tray_pix))
-        self.tray_icon.setToolTip("FastShot")
+        self.tray_icon.setToolTip("FastShot (Аналог LightShot)")
 
         # Create tray context menu
         self.tray_menu = QMenu()
@@ -193,7 +193,7 @@ class FastShotApp(QObject):
         """)
 
         # Menu Actions
-        take_action = QAction("Зробити скріншот", self)
+        take_action = QAction("Сделать скриншот", self)
         take_action.triggered.connect(lambda: self.trigger_screenshot(delay=180)) # Allow menu time to hide
         self.tray_menu.addAction(take_action)
 
@@ -201,17 +201,17 @@ class FastShotApp(QObject):
 
         self.tray_menu.addSeparator()
 
-        self.autorun_action = QAction("Автозапуск при старті Windows", self)
+        self.autorun_action = QAction("Автозапуск при старте Windows", self)
         self.autorun_action.setCheckable(True)
         self.autorun_action.setChecked(is_autorun_enabled())
         self.autorun_action.toggled.connect(self.toggle_autorun)
         self.tray_menu.addAction(self.autorun_action)
 
-        about_action = QAction("Про програму...", self)
+        about_action = QAction("О программе...", self)
         about_action.triggered.connect(self.show_about)
         self.tray_menu.addAction(about_action)
 
-        exit_action = QAction("Вихід", self)
+        exit_action = QAction("Выход", self)
         exit_action.triggered.connect(self.quit_app)
         self.tray_menu.addAction(exit_action)
 

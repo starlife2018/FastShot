@@ -66,12 +66,12 @@ class DrawingToolbar(QWidget):
         self.buttons = {}
         
         tool_configs = [
-            (ToolType.PEN, icons.PEN, "Олівець"),
-            (ToolType.LINE, icons.LINE, "Лінія"),
-            (ToolType.ARROW, icons.ARROW, "Стрілка"),
-            (ToolType.RECT, icons.RECTANGLE, "Прямокутник"),
+            (ToolType.PEN, icons.PEN, "Карандаш"),
+            (ToolType.LINE, icons.LINE, "Линия"),
+            (ToolType.ARROW, icons.ARROW, "Стрелка"),
+            (ToolType.RECT, icons.RECTANGLE, "Прямоугольник"),
             (ToolType.MARKER, icons.MARKER, "Маркер"),
-            (ToolType.BLUR, icons.BLUR, "Розмиття (Blur)"),
+            (ToolType.BLUR, icons.BLUR, "Размытие (Blur)"),
             (ToolType.TEXT, icons.TEXT, "Текст"),
         ]
 
@@ -88,7 +88,7 @@ class DrawingToolbar(QWidget):
         # Color picker button
         self.color_btn = QPushButton(self.frame)
         self.update_color_button_icon()
-        self.color_btn.setToolTip("Вибрати колір")
+        self.color_btn.setToolTip("Выбрать цвет")
         self.color_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.color_btn.clicked.connect(self.choose_color)
         frame_layout.addWidget(self.color_btn)
@@ -108,7 +108,7 @@ class DrawingToolbar(QWidget):
         self.undo_btn = QPushButton(self.frame)
         self.undo_btn.setIcon(icons.get_icon_from_svg(icons.UNDO, "#ffffff"))
         self.undo_btn.setIconSize(QSize(20, 20))
-        self.undo_btn.setToolTip("Відмінити (Ctrl+Z)")
+        self.undo_btn.setToolTip("Отменить (Ctrl+Z)")
         self.undo_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.undo_btn.clicked.connect(self.undo_requested.emit)
         history_layout.addWidget(self.undo_btn)
@@ -116,7 +116,7 @@ class DrawingToolbar(QWidget):
         self.redo_btn = QPushButton(self.frame)
         self.redo_btn.setIcon(icons.get_icon_from_svg(icons.REDO, "#ffffff"))
         self.redo_btn.setIconSize(QSize(20, 20))
-        self.redo_btn.setToolTip("Повторити (Ctrl+Y)")
+        self.redo_btn.setToolTip("Повторить (Ctrl+Y)")
         self.redo_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.redo_btn.clicked.connect(self.redo_requested.emit)
         history_layout.addWidget(self.redo_btn)
@@ -152,7 +152,7 @@ class DrawingToolbar(QWidget):
 
     def choose_color(self):
         # Open QColorDialog
-        color = QColorDialog.getColor(self.active_color, self, "Виберіть колір")
+        color = QColorDialog.getColor(self.active_color, self, "Выберите цвет рисования")
         if color.isValid():
             self.active_color = color
             self.update_color_button_icon()
@@ -211,9 +211,9 @@ class ActionToolbar(QWidget):
 
         # Action buttons configs
         actions = [
-            (icons.COPY, "Копіювати в буфер (Ctrl+C)", self.copy_requested.emit),
-            (icons.SAVE, "Зберегти у файл (Ctrl+S)", self.save_requested.emit),
-            (icons.PRINT, "Друк (Ctrl+P)", self.print_requested.emit),
+            (icons.COPY, "Копировать в буфер (Ctrl+C)", self.copy_requested.emit),
+            (icons.SAVE, "Сохранить в файл (Ctrl+S)", self.save_requested.emit),
+            (icons.PRINT, "Печать (Ctrl+P)", self.print_requested.emit),
         ]
 
         for svg_str, tooltip, slot in actions:
@@ -230,7 +230,7 @@ class ActionToolbar(QWidget):
         self.close_btn.setObjectName("CloseButton")
         self.close_btn.setIcon(icons.get_icon_from_svg(icons.CLOSE, "#ffffff"))
         self.close_btn.setIconSize(QSize(20, 20))
-        self.close_btn.setToolTip("Закрити (Esc)")
+        self.close_btn.setToolTip("Закрыть (Esc)")
         self.close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.close_btn.clicked.connect(self.close_requested.emit)
         frame_layout.addWidget(self.close_btn)
